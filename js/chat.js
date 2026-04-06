@@ -59,7 +59,7 @@ $(function () {
 
   function createMessageMarkup(text, sender) {
     const isUser = sender === "user";
-    const author = isUser ? "You" : "Creative Assistant";
+    const author = isUser ? "You" : "CampusPe Assistant";
     const avatar = isUser ? "YU" : "AI";
     const avatarClass = isUser ? "user-avatar" : "assistant-avatar";
 
