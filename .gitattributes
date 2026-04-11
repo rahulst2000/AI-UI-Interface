@@ -1,0 +1,17 @@
+# Language Configuration for GitHub Linguist
+
+# Explicitly set language for source files
+*.html linguist-language=HTML
+*.css linguist-language=CSS
+*.js linguist-language=JavaScript
+
+# Mark screenshots as generated/binary
+screenshots/*.png linguist-generated=true
+
+# Batch files
+*.bat linguist-language=Batchfile
+
+# Documentation
+*.md linguist-documentation=true
+PROJECT_REQUIREMENTS.md linguist-documentation=true
+README.md linguist-documentation=true
