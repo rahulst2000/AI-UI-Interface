@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI UI Interface | CampusPe</title>
+    <title>AI Assistant</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link
@@ -21,159 +21,88 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <div class="sidebar-overlay d-lg-none" id="sidebarOverlay"></div>
+    <div class="app">
+      <div class="overlay" id="overlay"></div>
+      <aside class="sidebar" id="sidebar">
+        <button class="new-chat-btn" id="newChatBtn" type="button">
+          <i class="fa-solid fa-plus"></i>
+          <span>New Chat</span>
+        </button>
 
-      <aside class="chat-sidebar" id="chatSidebar" aria-label="Chat sidebar">
-        <div class="sidebar-top">
-          <button class="new-chat-btn" id="newChatBtn" type="button">
-            <span><i class="fa-solid fa-pen-to-square"></i></span>
-            <span>New Chat</span>
-          </button>
-
-          <nav class="chat-history" aria-label="Recent chats">
-            <p class="sidebar-label">Recent conversations</p>
-            <button class="history-item is-active" type="button">
-              <i class="fa-regular fa-message"></i>
-              <span>Brand launch strategy</span>
-            </button>
-            <button class="history-item" type="button">
-              <i class="fa-regular fa-message"></i>
-              <span>JavaScript array methods</span>
-            </button>
-            <button class="history-item" type="button">
-              <i class="fa-regular fa-message"></i>
-              <span>Startup pitch refinement</span>
-            </button>
-            <button class="history-item" type="button">
-              <i class="fa-regular fa-message"></i>
-              <span>Travel itinerary ideas</span>
-            </button>
-          </nav>
+        <div class="history">
+          <p class="history-title">Recent</p>
+          <div id="chatHistoryList"></div>
         </div>
 
-        <div class="sidebar-profile">
-          <div class="profile-avatar">RP</div>
-          <div>
-            <p class="profile-name">Rahul Patel</p>
-            <p class="profile-role">CampusPe Learner</p>
-          </div>
+        <div class="profile">
+          <div class="avatar small">U</div>
+          <p>User</p>
         </div>
       </aside>
 
-      <div class="chat-main">
+      <main class="main">
         <header class="topbar">
-          <div class="topbar-left">
-            <button
-              class="menu-toggle d-lg-none"
-              id="menuToggle"
-              type="button"
-              aria-label="Open sidebar"
-              aria-controls="chatSidebar"
-              aria-expanded="false"
-            >
-              <i class="fa-solid fa-bars"></i>
-            </button>
-            <div>
-              <p class="eyebrow">CampusPe GenAI Internship</p>
-              <h1 class="topbar-title">AI UI Interface</h1>
-            </div>
-          </div>
-
-          <div class="topbar-badge">
-            <i class="fa-solid fa-sparkles"></i>
-            <span>UI only | Mock AI</span>
-          </div>
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1>AI Assistant</h1>
         </header>
 
-        <main class="chat-stage">
-          <section class="welcome-screen" id="welcomeScreen">
-            <div class="welcome-hero">
-              <div class="welcome-mark">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-              </div>
-              <p class="welcome-kicker">Design-forward conversation UI</p>
-              <h2>Ask anything and start with a polished, responsive chat experience.</h2>
-              <p class="welcome-copy">
-                Explore prompt ideas below, then send your own message to watch the chat
-                layout, animations, typing indicator, and sidebar interactions come alive.
-              </p>
-            </div>
-
-            <section class="suggestion-grid" aria-label="Prompt suggestions">
-              <button class="suggestion-card" type="button" data-prompt="Draft a launch announcement for a student productivity app.">
-                <i class="fa-solid fa-bullhorn"></i>
-                <span class="suggestion-title">Marketing copy</span>
-                <span class="suggestion-text">Draft a crisp launch announcement in a confident brand voice.</span>
-              </button>
-              <button class="suggestion-card" type="button" data-prompt="Explain event bubbling in JavaScript with a simple example.">
+        <section class="chat-area">
+          <section class="welcome" id="welcome">
+            <h2>How can I help you?</h2>
+            <p>Ask me anything or choose a suggestion below</p>
+            <section class="suggestions" aria-label="Prompt suggestions">
+              <button class="suggestion-card" type="button" data-prompt="Explain JavaScript promises in simple words.">
                 <i class="fa-solid fa-code"></i>
-                <span class="suggestion-title">Code concept</span>
-                <span class="suggestion-text">Break down a tricky JavaScript topic in a beginner-friendly way.</span>
+                <span>Code Help</span>
+                <small>Understand concepts faster.</small>
               </button>
-              <button class="suggestion-card" type="button" data-prompt="Create a 3-day Jaipur itinerary focused on food and culture.">
-                <i class="fa-solid fa-map-location-dot"></i>
-                <span class="suggestion-title">Travel ideas</span>
-                <span class="suggestion-text">Build a curated local plan with memorable stops and pacing.</span>
+              <button class="suggestion-card" type="button" data-prompt="Summarize this topic into 5 key points.">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Quick Summary</span>
+                <small>Get short clear notes.</small>
               </button>
-              <button class="suggestion-card" type="button" data-prompt="Help me outline a pitch deck for an AI tutoring startup.">
+              <button class="suggestion-card" type="button" data-prompt="Write a polite professional email draft.">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Email Draft</span>
+                <small>Create clean formal replies.</small>
+              </button>
+              <button class="suggestion-card" type="button" data-prompt="Give me a simple plan for this task.">
                 <i class="fa-solid fa-lightbulb"></i>
-                <span class="suggestion-title">Startup thinking</span>
-                <span class="suggestion-text">Shape a clear story for problem, solution, traction, and ask.</span>
+                <span>Plan Builder</span>
+                <small>Break work into steps.</small>
               </button>
             </section>
           </section>
 
-          <section class="messages-wrap" aria-label="Chat messages">
-            <div class="messages-list" id="messagesList"></div>
+          <section class="messages" id="messages"></section>
 
-            <div class="typing-indicator" id="typingIndicator" aria-live="polite" aria-hidden="true">
-              <div class="message-row assistant">
-                <div class="avatar assistant-avatar">AI</div>
-                <div class="message-card typing-card">
-                  <div class="message-meta">
-                    <span>CampusPe Assistant</span>
-                    <span>typing...</span>
-                  </div>
-                  <div class="typing-dots" aria-label="Assistant is typing">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <section class="typing" id="typing" aria-hidden="true">
+            <span></span><span></span><span></span>
           </section>
-        </main>
+        </section>
 
-        <section class="composer-panel">
-          <form class="composer" id="chatForm">
-            <button class="icon-btn" type="button" aria-label="Attach a file">
+        <section class="composer-wrap">
+          <form id="chatForm" class="composer">
+            <button id="attachBtn" type="button" aria-label="Attach">
               <i class="fa-solid fa-paperclip"></i>
             </button>
-
-            <label class="visually-hidden" for="messageInput">Type your message</label>
             <textarea
               id="messageInput"
               rows="1"
-              maxlength="1200"
-              placeholder="Message CampusPe Assistant..."
+              placeholder="Type your message..."
             ></textarea>
-
-            <button class="send-btn" id="sendButton" type="submit" disabled>
+            <button id="sendBtn" type="submit" disabled aria-label="Send">
               <i class="fa-solid fa-paper-plane"></i>
             </button>
           </form>
-
-          <p class="composer-footnote">
-            Responses are simulated for this assignment. Shift + Enter adds a new line.
-          </p>
+          <p class="hint">Enter to send, Shift + Enter for new line.</p>
         </section>
-      </div>
+      </main>
     </div>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/chat.js"></script>
   </body>
 </html>
